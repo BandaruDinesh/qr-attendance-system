@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-4"><div class="card shadow-sm"><div class="card-body"><h5>Registered Users</h5><p class="display-6">{{ user_count }}</p></div></div></div>
+  <div class="col-md-4"><div class="card shadow-sm"><div class="card-body"><h5>Attendance Records</h5><p class="display-6">{{ attendance_count }}</p></div></div></div>
+  <div class="col-md-4"><div class="card shadow-sm"><div class="card-body"><h5>Verification Flow</h5><p class="mb-0">Upload face image + QR image to confirm identity and prevent proxy attendance.</p></div></div></div>
+</div>
+<div class="card shadow-sm mt-4">
+  <div class="card-body">
+    <h4>Recent Attendance</h4>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead><tr><th>User</th><th>Predicted Face</th><th>Confidence</th><th>Status</th><th>Time</th></tr></thead>
+        <tbody>
+          {% for record in latest_records %}
+          <tr>
+            <td>{{ record.user.full_name }}</td>
+            <td>{{ record.predicted_name }}</td>
+            <td>{{ '%.2f'|format(record.confidence * 100) }}%</td>
+            <td><span class="badge text-bg-{{ 'success' if record.status == 'present' else 'danger' }}">{{ record.status }}</span></td>
+            <td>{{ record.marked_at.strftime('%Y-%m-%d %H:%M') }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="text-center text-muted">No records yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

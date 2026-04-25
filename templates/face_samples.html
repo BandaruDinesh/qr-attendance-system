@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h4>Upload Face Samples</h4>
+        <form method="post" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label class="form-label">User</label>
+            <select class="form-select" name="user_id" required>
+              <option value="">Select user</option>
+              {% for user in users %}
+              <option value="{{ user.id }}">{{ user.full_name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3"><label class="form-label">Face Images</label><input type="file" class="form-control" name="face_images" accept="image/*" multiple required></div>
+          <button class="btn btn-primary">Upload Samples</button>
+        </form>
+      </div>
+    </div>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4>Train Classifier</h4>
+        <p class="text-muted">Upload multiple clear front-face images for each user, then train the KNN face classifier.</p>
+        <form action="{{ url_for('train_face_model') }}" method="post">
+          <button class="btn btn-success">Train Face Model</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4>Saved Samples</h4>
+        <div class="table-responsive">
+          <table class="table table-striped align-middle">
+            <thead><tr><th>User</th><th>File Path</th><th>Uploaded</th></tr></thead>
+            <tbody>
+            {% for sample in samples %}
+              <tr>
+                <td>{{ sample.user.full_name }}</td>
+                <td class="small text-break">{{ sample.file_path }}</td>
+                <td>{{ sample.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+              </tr>
+            {% else %}
+              <tr><td colspan="3" class="text-center text-muted">No face samples uploaded yet.</td></tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

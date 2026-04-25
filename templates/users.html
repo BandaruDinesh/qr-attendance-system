@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4>Register User</h4>
+        <form method="post">
+          <div class="mb-3"><label class="form-label">Full Name</label><input class="form-control" name="full_name" required></div>
+          <div class="mb-3"><label class="form-label">Email</label><input type="email" class="form-control" name="email" required></div>
+          <div class="mb-3"><label class="form-label">Role</label><select class="form-select" name="role"><option>student</option><option>employee</option></select></div>
+          <button class="btn btn-primary">Create User + QR</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4>Users</h4>
+        <div class="table-responsive">
+          <table class="table table-striped align-middle">
+            <thead><tr><th>Name</th><th>Role</th><th>Email</th><th>QR</th></tr></thead>
+            <tbody>
+            {% for user in users %}
+              <tr>
+                <td>{{ user.full_name }}</td>
+                <td>{{ user.role }}</td>
+                <td>{{ user.email }}</td>
+                <td><a class="btn btn-sm btn-outline-secondary" href="{{ url_for('static', filename='qr_codes/' + user.qr_path) }}" target="_blank">View QR</a></td>
+              </tr>
+            {% else %}
+              <tr><td colspan="4" class="text-center text-muted">No users registered yet.</td></tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

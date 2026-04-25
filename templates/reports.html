@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4 mb-4">
+  <div class="col-md-4"><div class="card shadow-sm"><div class="card-body"><h5>Total Records</h5><p class="display-6">{{ summary.total }}</p></div></div></div>
+  <div class="col-md-4"><div class="card shadow-sm"><div class="card-body"><h5>Verified Present</h5><p class="display-6 text-success">{{ summary.present }}</p></div></div></div>
+  <div class="col-md-4"><div class="card shadow-sm"><div class="card-body"><h5>Rejected</h5><p class="display-6 text-danger">{{ summary.rejected }}</p></div></div></div>
+</div>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h4>Attendance Report</h4>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead><tr><th>User</th><th>Predicted Face</th><th>QR Verified</th><th>Status</th><th>Confidence</th><th>Note</th><th>Marked At</th></tr></thead>
+        <tbody>
+        {% for record in records %}
+          <tr>
+            <td>{{ record.user.full_name }}</td>
+            <td>{{ record.predicted_name }}</td>
+            <td>{{ 'Yes' if record.qr_verified else 'No' }}</td>
+            <td>{{ record.status }}</td>
+            <td>{{ '%.2f'|format(record.confidence * 100) }}%</td>
+            <td>{{ record.note }}</td>
+            <td>{{ record.marked_at.strftime('%Y-%m-%d %H:%M') }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="text-center text-muted">No report data available.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

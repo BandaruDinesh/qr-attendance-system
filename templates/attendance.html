@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4>Mark Attendance</h4>
+        <p class="text-muted">Upload a fresh face photo and that user's QR image. Attendance is marked only when both match the same user.</p>
+        <form method="post" enctype="multipart/form-data">
+          <div class="mb-3"><label class="form-label">Face Image</label><input type="file" class="form-control" name="face_image" accept="image/*" required></div>
+          <div class="mb-3"><label class="form-label">QR Image</label><input type="file" class="form-control" name="qr_image" accept="image/*" required></div>
+          <button class="btn btn-primary">Verify + Mark Attendance</button>
+        </form>
+      </div>
+    </div>
+    {% if result %}
+    <div class="card shadow-sm mt-4">
+      <div class="card-body">
+        <h4>Verification Result</h4>
+        <p><strong>QR User:</strong> {{ result.qr_user.full_name }}</p>
+        <p><strong>Predicted Face:</strong> {{ result.predicted_user.full_name if result.predicted_user else 'Unknown' }}</p>
+        <p><strong>Confidence:</strong> {{ result.confidence }}%</p>
+        <p><strong>Status:</strong> <span class="badge text-bg-{{ 'success' if result.status == 'present' else 'danger' }}">{{ result.status }}</span></p>
+        <p class="mb-0"><strong>Note:</strong> {{ result.note }}</p>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4>Recent Records</h4>
+        <div class="table-responsive">
+          <table class="table table-striped align-middle">
+            <thead><tr><th>User</th><th>Face</th><th>Confidence</th><th>Status</th><th>Time</th></tr></thead>
+            <tbody>
+              {% for record in records %}
+              <tr>
+                <td>{{ record.user.full_name }}</td>
+                <td>{{ record.predicted_name }}</td>
+                <td>{{ '%.2f'|format(record.confidence * 100) }}%</td>
+                <td><span class="badge text-bg-{{ 'success' if record.status == 'present' else 'danger' }}">{{ record.status }}</span></td>
+                <td>{{ record.marked_at.strftime('%Y-%m-%d %H:%M') }}</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="5" class="text-center text-muted">No attendance records yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
